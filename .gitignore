@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Gatsby build output and cache
+.cache/
+public/
+
+# Logs
+*.log
+
+# Environment files
+.env*
+
+# macOS
+.DS_Store
