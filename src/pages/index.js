@@ -3,7 +3,6 @@ import { Helmet } from "react-helmet"
 import "../styles/global.css"
 
 const IndexPage = () => {
-  const [scrollY, setScrollY] = useState(0)
   const [activeSection, setActiveSection] = useState('hero')
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -16,8 +15,6 @@ const IndexPage = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrollY(window.scrollY)
-      
       const sections = ['hero', 'impact', 'expertise', 'cases', 'mission', 'connect']
       const current = sections.find(section => {
         const element = document.getElementById(section)
