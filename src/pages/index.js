@@ -101,6 +101,21 @@ const IndexPage = () => {
         { value: "2", label: "Finalists Identified" }
       ],
       tech: "Vendor Scoring Matrix · SOC 2 Verification · Risk Modeling · IT Governance · Transition Planning"
+    },
+    {
+      id: "04",
+      label: "SUPPLY CHAIN INCIDENT RESPONSE",
+      client: "Enterprise Web Platform Portfolio",
+      title: "Containing Stolen Cloud Credentials After a Hosting Vendor Breach",
+      challenge: "A third-party hosting platform supporting multiple web applications was breached, and credentials stored there were stolen. Attackers used the stolen keys to run automated probes against the connected cloud environment, testing permissions across identity, storage, and AI services before the vendor's breach notice arrived. Threat alerts, exposed-key findings, and the notice itself surfaced as separate events, and the vendor's own containment work took parts of its platform offline.",
+      approach: "The separate signals were connected and worked as a single incident, with every credential stored on the platform treated as compromised. Exposed cloud keys were deleted and replaced rather than simply deactivated, users rotated SSH keys and API tokens, and third-party providers were engaged to reissue theirs. The security operations center blocked the recommended IP ranges at the network edge, while log analysis tested whether any attempt to escalate privileges or create resources had succeeded.",
+      outcome: "Log review found numerous attempts to escalate privileges and create resources, and none that succeeded. The retrospective turned the incident into a practical agenda: automated containment for high-confidence credential alerts, short-lived credentials in place of static keys, vendor breach notices routed directly to security owners, and continuity plans that account for a vendor's own downtime.",
+      metrics: [
+        { value: "0", label: "Successful Escalations Found in Logs" },
+        { value: "3", label: "Exposed Cloud Keys Deleted & Replaced" }
+      ],
+      tech: "Cloud Threat Detection · Audit Log Analysis · Credential Rotation · Edge IP Blocking · Incident Retrospective",
+      theme: "Ticket queues give attackers a head start."
     }
   ]
 
