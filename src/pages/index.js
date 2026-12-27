@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from "react"
+import { Link } from "gatsby"
 import { Helmet } from "react-helmet"
+import PostArt from "../components/PostArt"
+import { posts } from "../data/posts"
 import "../styles/global.css"
 
 const IndexPage = () => {
@@ -15,7 +18,7 @@ const IndexPage = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['hero', 'impact', 'expertise', 'cases', 'mission', 'connect']
+      const sections = ['hero', 'writing', 'impact', 'expertise', 'cases', 'mission', 'connect']
       const current = sections.find(section => {
         const element = document.getElementById(section)
         if (element) {
@@ -63,6 +66,7 @@ const IndexPage = () => {
       label: "PLATFORM DEFENSE IN THE AI ERA",
       client: "High-Traffic Federal Healthcare Platforms",
       title: "Restoring SLA Uptime After an AI-Driven Traffic Surge",
+      plain: "The shop looked busier than ever, but most of the new faces were robots reading the labels. We had to work out who was who before we could look after the real customers.",
       challenge: "Over four months, total traffic across a portfolio of high-visibility public platforms climbed 40% with no corresponding growth in the populations they serve. The surge strained infrastructure and created significant performance impact. Traditional traffic metrics offered no explanation: request volumes were rising, but the users were not.",
       approach: "Led the attribution analysis that traced nearly all of the growth to AI-driven scrapers and bots with constantly shifting behaviors. Built traffic throttling and malicious-request blocking tooling, coordinated WAF and caching rule changes with the CDN provider, and permanently restructured monitoring to segment automated traffic from legitimate human usage.",
       outcome: "SLA uptime requirements were restored and have been maintained since, even as bot behaviors continue to evolve. The deeper change was to the operating model itself: performance measurement now begins with the question of who the traffic actually is, an assumption the AI era no longer allows operations teams to take for granted.",
@@ -79,6 +83,7 @@ const IndexPage = () => {
       label: "WORKFORCE READINESS",
       client: "Major Municipal Housing Authority",
       title: "Turning a Decade of Inconsistent Job Descriptions Into a Living Skills Database",
+      plain: "Picture 1,100 recipes from dozens of cooks who never agreed on what to call the ingredients. We used AI to turn them into one shared ingredient list.",
       challenge: "A large municipal housing agency had accumulated more than 1,100 job descriptions authored by dozens of independent offices over more than a decade. The collection was a study in the agency's documentation processes over time. There were different terminologies, different skill frameworks and no shared taxonomy. With a major enterprise technology migration on the horizon, leadership had no reliable way to assess workforce readiness. The data existed. The insight did not.",
       approach: "Designed and deployed an Amazon Bedrock pipeline that ingested the full corpus of 1,100+ job descriptions and applied large language models to extract, normalize, and cluster skills at scale. Disparate job titles, inconsistent competency language, and redundant role definitions were resolved into a unified, queryable skills database that captured technical and functional competencies across the organization.",
       outcome: "The resulting skills database gave agency leadership a clear, defensible picture of workforce readiness: which employees were prepared for the technology migration and which required targeted upskilling. What had been an information management problem became a strategic planning asset.",
@@ -92,6 +97,7 @@ const IndexPage = () => {
       label: "STRATEGIC VENDOR SELECTION",
       client: "Multi-Office Firm (DC · NY · SF)",
       title: "Cutting Through MSP Proposals to Find the Right Technology Partner for a Law Firm",
+      plain: "Six quotes for the same job, each measured in different units. I put them all on the same ruler.",
       challenge: "A multi-office litigation firm operating across three major markets had outgrown its incumbent IT provider. The incumbent provider had a documented security failure and premium pricing. The firm needed to evaluate six competing managed service providers, but each proposal used different pricing structures, different SLA definitions, and different assumptions about scope. Comparing them directly was like comparing six different languages.",
       approach: "Built a structured evaluation framework from the ground up: a weighted scoring matrix spanning security posture, unified communications, compliance readiness, service desk coverage, and total cost of ownership. Each vendor's proposal was normalized against the same criteria regardless of how they chose to present it. SOC 2 certifications were independently verified. Risk and cost tradeoffs were modeled visually so firm leadership could see where the gaps were, not just who scored highest, but why. Vendor write-ups were produced for each of the six finalists, and a full transition roadmap with IT recruitment advisory was delivered alongside.",
       outcome: "Two vendors emerged as clear finalists, differentiated not just on price but on security maturity and cultural fit for a firm operating in sensitive litigation environments. Leadership had a defensible, documented rationale for their selection. The engagement also surfaced an IT staffing gap the firm hadn't previously scoped, expanding the advisory into recruitment strategy.",
@@ -107,6 +113,7 @@ const IndexPage = () => {
       label: "SUPPLY CHAIN INCIDENT RESPONSE",
       client: "Enterprise Web Platform Portfolio",
       title: "Containing Stolen Cloud Credentials After a Hosting Vendor Breach",
+      plain: "The neighbor who holds your spare keys gets burgled. You don't wait to see what happens. You change every lock.",
       challenge: "A third-party hosting platform supporting multiple web applications was breached, and credentials stored there were stolen. Attackers used the stolen keys to run automated probes against the connected cloud environment, testing permissions across identity, storage, and AI services before the vendor's breach notice arrived. Threat alerts, exposed-key findings, and the notice itself surfaced as separate events, and the vendor's own containment work took parts of its platform offline.",
       approach: "The separate signals were connected and worked as a single incident, with every credential stored on the platform treated as compromised. Exposed cloud keys were deleted and replaced rather than simply deactivated, users rotated SSH keys and API tokens, and third-party providers were engaged to reissue theirs. The security operations center blocked the recommended IP ranges at the network edge, while log analysis tested whether any attempt to escalate privileges or create resources had succeeded.",
       outcome: "Log review found numerous attempts to escalate privileges and create resources, and none that succeeded. The retrospective turned the incident into a practical agenda: automated containment for high-confidence credential alerts, short-lived credentials in place of static keys, vendor breach notices routed directly to security owners, and continuity plans that account for a vendor's own downtime.",
@@ -192,7 +199,7 @@ const IndexPage = () => {
             <span></span>
           </button>
           <div id="nav-links" className={`nav-links${menuOpen ? ' open' : ''}`}>
-            {['impact', 'expertise', 'cases', 'mission', 'connect'].map((section) => (
+            {['writing', 'impact', 'expertise', 'cases', 'mission', 'connect'].map((section) => (
               <a
                 key={section}
                 href={`#${section}`}
@@ -218,16 +225,16 @@ const IndexPage = () => {
           <div className="hero-content">
             <div className="hero-badge">REGULATED OPERATIONS · RESILIENCE · COMPLIANCE</div>
             <h1 className="hero-title">
-              <span className="title-line">I run engineering operations</span>
-              <span className="title-line">where uptime and compliance</span>
-              <span className="title-line accent">are both non&#8209;negotiable.</span>
+              <span className="title-line">Hi, I'm Dave.</span>
+              <span className="title-line">I look after websites</span>
+              <span className="title-line accent">that can't go down.</span>
             </h1>
             <p className="hero-description">
-              Over 25 years leading enterprise technology, from Oracle's worldwide infrastructure to 
-              the DevSecOps practice supporting federal healthcare platforms for programs that serve 
-              over 150 million Americans. I bring regulated-industry compliance discipline (FedRAMP, 
-              FISMA, NIST 800-53) and incident-tested operations to systems that can't go down, and 
-              I use AI where it earns its place.
+              When a lot of people depend on a system, somebody has to make sure it's there in 
+              the morning. That's been my job, in one form or another, for more than 25 years: first 
+              at Oracle, and now leading a team that supports federal healthcare platforms for programs 
+              that serve over 150 million Americans. The work is part engineering, part rulebook, 
+              and part staying calm when something breaks.
             </p>
             <div className="hero-actions">
               <a href="#connect" className="btn btn-primary">
@@ -246,6 +253,28 @@ const IndexPage = () => {
         <div className="scroll-indicator">
           <span>SCROLL</span>
           <div className="scroll-line"></div>
+        </div>
+      </section>
+
+      {/* Writing */}
+      <section id="writing" className="writing-section">
+        <div className="container">
+          <h2>I write.</h2>
+          <p className="writing-intro">
+            A lot of what I do sounds more complicated than it is. These are the ideas behind my 
+            work, explained the way I'd explain them to a friend, with things to click on.
+          </p>
+          <div className="post-grid">
+            {posts.map((post) => (
+              <Link key={post.slug} to={post.slug} className="post-card">
+                <PostArt name={post.art} />
+                <div className="post-card-text">
+                  <h3>{post.title}</h3>
+                  <p>{post.summary}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -328,6 +357,7 @@ const IndexPage = () => {
               </div>
 
               <h3 className="case-title">{study.title}</h3>
+              <p className="case-plain">{study.plain}</p>
 
               <div className="case-body">
                 <div className="case-narrative">
